@@ -1,0 +1,157 @@
+import { brandConfig } from './brand';
+
+export const pricingConfig = {
+  currency: 'KES',
+  locale: 'en-KE',
+  billingPeriods: ['monthly', 'annual'] as const,
+  annualDiscountPercent: 17,
+  
+  plans: [
+    {
+      id: 'consumer-free',
+      slug: 'consumer-free',
+      name: 'Free',
+      description: 'For individuals who occasionally investigate businesses',
+      targetAudience: 'consumer' as const,
+      billingPeriod: 'monthly' as const,
+      priceAmount: 0,
+      priceCurrency: 'KES',
+      features: [
+        '5 business searches per month',
+        '5 website checks per month',
+        'Basic investigation summaries',
+        'Access to publicly available information',
+        'View 3 saved investigations',
+        'Search history (7 days)',
+      ],
+      limits: {
+        monthlySearches: 5,
+        monthlyWebsiteChecks: 5,
+        savedInvestigations: 3,
+        searchHistoryDays: 7,
+        alerts: 0,
+        teamMembers: 1,
+        apiAccess: false,
+        prioritySupport: false,
+      },
+      isPopular: false,
+      sortOrder: 1,
+    },
+    {
+      id: 'consumer-plus',
+      slug: 'consumer-plus',
+      name: 'Consumer Plus',
+      description: 'For frequent shoppers and deal-checkers',
+      targetAudience: 'consumer' as const,
+      billingPeriod: 'monthly' as const,
+      priceAmount: 29900,
+      priceCurrency: 'KES',
+      features: [
+        '50 business searches per month',
+        '20 website checks per month',
+        'Detailed investigation reports',
+        'Saved investigations (unlimited)',
+        'Full search history',
+        'Email alerts on saved subjects',
+        'Export reports as PDF',
+        'Priority email support',
+      ],
+      limits: {
+        monthlySearches: 50,
+        monthlyWebsiteChecks: 20,
+        savedInvestigations: -1,
+        searchHistoryDays: 365,
+        alerts: 10,
+        teamMembers: 1,
+        apiAccess: false,
+        prioritySupport: true,
+      },
+      isPopular: true,
+      sortOrder: 2,
+    },
+    {
+      id: 'business-verified',
+      slug: 'business-verified',
+      name: 'Business Verified',
+      description: 'Establish credibility and manage your business profile',
+      targetAudience: 'business' as const,
+      billingPeriod: 'monthly' as const,
+      priceAmount: 99900,
+      priceCurrency: 'KES',
+      features: [
+        'Claim and verify your business profile',
+        'Submit identity evidence for verification',
+        'Manage public business profile',
+        'Basic reputation monitoring',
+        'Respond to reports on your business',
+        'Verification badge on profile',
+        'Monthly verification status report',
+        'Email support',
+      ],
+      limits: {
+        monthlySearches: 100,
+        monthlyWebsiteChecks: 50,
+        savedInvestigations: -1,
+        searchHistoryDays: 365,
+        alerts: 50,
+        teamMembers: 3,
+        apiAccess: false,
+        prioritySupport: false,
+      },
+      isPopular: false,
+      sortOrder: 3,
+    },
+    {
+      id: 'business-pro',
+      slug: 'business-pro',
+      name: 'Business Pro',
+      description: 'Advanced tools for growing businesses and teams',
+      targetAudience: 'business' as const,
+      billingPeriod: 'monthly' as const,
+      priceAmount: 249900,
+      priceCurrency: 'KES',
+      features: [
+        'Everything in Business Verified',
+        'Advanced reputation monitoring & alerts',
+        'Detailed analytics & insights',
+        'Up to 10 team members',
+        'Priority support with SLA',
+        'API access (coming soon)',
+        'Custom verification workflows',
+        'Dedicated account manager',
+      ],
+      limits: {
+        monthlySearches: 500,
+        monthlyWebsiteChecks: 200,
+        savedInvestigations: -1,
+        searchHistoryDays: 365,
+        alerts: 200,
+        teamMembers: 10,
+        apiAccess: true,
+        prioritySupport: true,
+      },
+      isPopular: true,
+      sortOrder: 4,
+    },
+  ],
+  
+  getPlanBySlug: (slug: string) => pricingConfig.plans.find(p => p.slug === slug),
+  
+  getPlansForAudience: (audience: 'consumer' | 'business') => 
+    pricingConfig.plans.filter(p => p.targetAudience === audience).sort((a, b) => a.sortOrder - b.sortOrder),
+  
+  calculateAnnualPrice: (monthlyPrice: number) => 
+    Math.round(monthlyPrice * 12 * (1 - pricingConfig.annualDiscountPercent / 100)),
+  
+  formatPrice: (amount: number, currency: string = 'KES') => {
+    return new Intl.NumberFormat('en-KE', {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount / 100);
+  },
+} as const;
+
+export type PricingConfig = typeof pricingConfig;
+export type PricingPlan = typeof pricingConfig.plans[0];

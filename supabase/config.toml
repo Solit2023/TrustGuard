@@ -1,0 +1,64 @@
+project_id = "your-project-ref"
+
+[api]
+enabled = true
+port = 54321
+
+[db]
+port = 54322
+
+[local_smtp]
+host = "localhost"
+port = 2525
+username = "postgres"
+password = ""
+from_address = "no-reply@localhost"
+
+[auth]
+enabled = true
+port = 54327
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/callback", "http://localhost:3000/**"]
+jwt_expiry = 3600
+enable_signup = true
+enable_confirmations = true
+enable_anonymous_sign_ins = false
+min_password_length = 8
+password_requirements = "lower_upper_letters_digits"
+max_frequency = "1h"
+external_email_enabled = false
+external_phone_enabled = false
+
+[auth.providers]
+email = true
+phone = false
+google = true
+github = false
+gitlab = false
+bitbucket = false
+azure = false
+facebook = false
+twitter = false
+discord = false
+twitch = false
+apple = false
+
+[storage]
+enabled = true
+port = 54328
+file_size_limit = "50MiB"
+
+[realtime]
+enabled = true
+port = 54329
+ip_version = "ipv4"
+
+[functions]
+enabled = true
+port = 54330
+
+[edge_runtime]
+enabled = true
+
+[logs]
+enabled = true
